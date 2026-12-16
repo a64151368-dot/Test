@@ -879,8 +879,8 @@ footer{
     </a>
     <a class="link-card" href="https://arcade.padlet.com/game/Ljkv7ezNrO?link_shared=1" target="_blank" rel="noopener">
       <div class="link-body">
-        <span class="link-name">Мінус звичка — плюс ресурс</span>
-        <span class="link-tag">Інше · Здоров’я і стійкість</span>
+        <span class="link-name">Вейпи та енергетики: міфи та факти</span>
+        <span class="link-tag">Інше · Здоров’я і стійкість · «Мінус звичка — плюс ресурс» · 7–11 класи</span>
       </div>
       <span class="link-arrow">→</span>
     </a>
@@ -910,7 +910,8 @@ footer{
   cards.forEach(card => {
     const tag = card.querySelector('.link-tag')?.textContent.trim() || '';
     const subject = tag.split('·')[0].trim();
-    const classMatches = [...tag.matchAll(/\d+/g)].map(match => match[0]);
+    // «7–11 класи» означає всі класи від 7 до 11
+    const classMatches = [...tag.matchAll(/(\d+)(?:\s*[–-]\s*(\d+))?/g)].flatMap(m => { const a = +m[1], b = +(m[2] || m[1]); return Array.from({length: Math.max(1, b - a + 1)}, (_, i) => String(a + i)); });
     card.dataset.subject = subject;
     card.dataset.classes = classMatches.join(',');
     if (subject) subjectSet.add(subject);
